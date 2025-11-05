@@ -3,7 +3,8 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { dashboard } from '@/routes';
 import { type BreadcrumbItem } from '@/types';
 import { Head } from '@inertiajs/vue3';
-import PlaceholderPattern from '../components/PlaceholderPattern.vue';
+import MetricCard from '@/components/MetricCard.vue';
+import SalesChart from '@/components/SalesChart.vue';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -21,26 +22,14 @@ const breadcrumbs: BreadcrumbItem[] = [
             class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
         >
             <div class="grid auto-rows-min gap-4 md:grid-cols-3">
-                <div
-                    class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-                >
-                    <PlaceholderPattern />
-                </div>
-                <div
-                    class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-                >
-                    <PlaceholderPattern />
-                </div>
-                <div
-                    class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-                >
-                    <PlaceholderPattern />
-                </div>
+                <MetricCard endpoint="/api/metrics/monthly-sales" />
+                <MetricCard endpoint="/api/metrics/open-deals" />
+                <MetricCard endpoint="/api/metrics/active-accounts" />
             </div>
             <div
-                class="relative min-h-[100vh] flex-1 rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border"
+                class="relative min-h-[100vh] flex-1 rounded-xl md:min-h-min"
             >
-                <PlaceholderPattern />
+                <SalesChart endpoint="/api/metrics/daily-sales" />
             </div>
         </div>
     </AppLayout>

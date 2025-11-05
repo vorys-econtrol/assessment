@@ -10,7 +10,7 @@ class MetricsController extends Controller
     {
         return response()->json([
             'label' => 'Monthly Sales',
-            'value' => 125000, // Example static value; replace with real query as needed
+            'value' => 387500, // You can customize this value
         ]);
     }
 
@@ -18,7 +18,7 @@ class MetricsController extends Controller
     {
         return response()->json([
             'label' => 'Open Deals',
-            'value' => 42, // Example static value
+            'value' => 67, // You can customize this value
         ]);
     }
 
@@ -26,20 +26,38 @@ class MetricsController extends Controller
     {
         return response()->json([
             'label' => 'Active Accounts',
-            'value' => 318, // Example static value
+            'value' => 1243, // You can customize this value
         ]);
     }
 
     public function dailySales(): JsonResponse
     {
-        $data = [];
+        // Generate more realistic sales data with trends
+        $values = [];
+        $baseValue = 10000;
         $sub30Days = now()->subDays(30);
-        for ($pastDate = $sub30Days->clone(); $pastDate->lte(now()); $pastDate->addDay()) {
-            $data[$pastDate->toDateString()] = rand(4000, 15000);
+
+        for ($i = 0; $i < 30; $i++) {
+            $date = $sub30Days->copy()->addDays($i);
+
+            // Add some variation: weekends lower, weekdays higher
+            $dayOfWeek = (int) $date->format('N'); // 1 (Monday) to 7 (Sunday)
+            $weekendFactor = ($dayOfWeek >= 6) ? 0.6 : 1.0;
+
+            // Add upward trend
+            $trendFactor = 1 + ($i * 0.01);
+
+            // Add some randomness
+            $randomFactor = 1 + (rand(-20, 30) / 100);
+
+            $value = (int) ($baseValue * $weekendFactor * $trendFactor * $randomFactor);
+
+            $values[] = [$date->toDateString() => $value];
         }
+
         return response()->json([
             'label' => 'Daily Sales (last 30 days)',
-            'values' => $data,
+            'values' => $values,
         ]);
     }
 }
