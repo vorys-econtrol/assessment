@@ -1,0 +1,127 @@
+/* Dashboard Theme Variables */
+:root {
+  --dashboard-card-bg: #ffffff;
+  --dashboard-text-color: #1f2937;
+  --dashboard-secondary-text: #6b7280;
+  --dashboard-border-color: #e5e7eb;
+  --dashboard-accent-color: #3b82f6; 
+  --dashboard-chart-grid: #f3f4f6;
+  
+  &.dark {
+    --dashboard-card-bg: #1f2937;
+    --dashboard-text-color: #f9fafb;
+    --dashboard-secondary-text: #9ca3af;
+    --dashboard-border-color: #374151;
+    --dashboard-accent-color: #60a5fa;
+    --dashboard-chart-grid: #374151;
+  }
+}
+
+.dashboard-card {
+  background-color: var(--dashboard-card-bg);
+  border: 1px solid var(--dashboard-border-color);
+  border-radius: 0.75rem; /* 12px */
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  &__title {
+    font-size: 0.875rem; /* 14px */
+    font-weight: 500;
+    color: var(--dashboard-secondary-text);
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+
+  &__value {
+    font-size: 1.875rem; /* 30px */
+    font-weight: 700;
+    color: var(--dashboard-text-color);
+    line-height: 1.25;
+  }
+
+  &__skeleton {
+    background-color: var(--dashboard-border-color);
+    border-radius: 0.25rem;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+.chart-container {
+  position: relative;
+  height: 300px; /* Fixed height for consistency */
+  width: 100%;
+}
+
+.window-selector {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+
+  &__btn {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--dashboard-border-color);
+    color: var(--dashboard-secondary-text);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px; /* Pill shape */
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      background-color: var(--dashboard-border-color);
+      color: var(--dashboard-text-color);
+    }
+
+    &.is-active {
+      background-color: var(--dashboard-accent-color);
+      border-color: var(--dashboard-accent-color);
+      color: #ffffff;
+    }
+    
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+  }
+}
+
+.theme-toggle {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    color: var(--dashboard-secondary-text);
+    transition: color 0.2s;
+    
+    &:hover {
+        color: var(--dashboard-text-color);
+    }
+    
+    &__icon {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
