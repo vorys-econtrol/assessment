@@ -15,6 +15,10 @@ pest()->extend(Tests\TestCase::class)
     ->use(Illuminate\Foundation\Testing\RefreshDatabase::class)
     ->in('Feature');
 
+// API tests use existing database data, no RefreshDatabase
+pest()->extend(Tests\TestCase::class)
+    ->in('Api');
+
 /*
 |--------------------------------------------------------------------------
 | Expectations
