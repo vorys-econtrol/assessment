@@ -15,8 +15,8 @@ A Laravel 12 application with Vue on the frontend and a simple Metrics API.
   - Create `database/database.sqlite` if it does not exist
   - `php artisan migrate`
 - Run:
-  - `npm run dev` (Vite)
-  - `php artisan serve`
+  - `npm start` (Vite)
+  - `Once loaded visit: http://localhost:8000/dashboard`
 
 ## Metrics API
 All endpoints return JSON. Base path: `/api/metrics`.
